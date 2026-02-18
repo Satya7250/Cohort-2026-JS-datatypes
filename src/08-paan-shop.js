@@ -47,16 +47,42 @@
  */
 export function createPaanOrder(basePaan, customizations) {
   // Your code here
+  if(typeof basePaan !== "object"|| Array.isArray(basePaan) || basePaan === null){
+    return {};
+  }
+  if(typeof customizations !== "object" || Array.isArray(customizations) || customizations === null){
+    return Object.assign({}, basePaan);
+  }
+  return Object.assign({}, basePaan, customizations);
 }
 
 export function freezeMenu(menu) {
   // Your code here
+  if(typeof menu !== "object" || Array.isArray(menu) || menu === null){
+    return {};
+  }
+  return Object.freeze(menu);
 }
 
 export function updatePrices(menu, increase) {
   // Your code here
+  if(typeof menu !== "object" || Array.isArray(menu) || menu === null || typeof increase !== "number"){
+    return {};
+  }
+  const updatedPairs = Object.entries(menu).map(
+    ([Key,value]) => [Key, value + increase]
+  );
+  return Object.fromEntries(updatedPairs);
 }
 
 export function mergeDailySpecials(regularMenu, specialsMenu) {
   // Your code here
+  if(typeof regularMenu !== 'object' || Array.isArray(regularMenu) || regularMenu === null){
+    regularMenu = {};
+  }
+  if(typeof specialsMenu !== 'object' || Array.isArray(specialsMenu) || specialsMenu === null){
+    specialsMenu = {};
+  }
+  const finalMenu = { ...regularMenu, ...specialsMenu };
+  return finalMenu;
 }

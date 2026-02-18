@@ -52,20 +52,56 @@
  */
 export function parseFare(fareString) {
   // Your code here
+  if(typeof fareString !== "string" || fareString === ""){
+    return -1;
+  }
+
+  let num = parseFloat(fareString.trim());
+
+  if(Number.isNaN(num)){
+    return -1;
+  }
+
+  return num;
 }
 
 export function roundFare(amount, decimalPlaces) {
   // Your code here
+  if(typeof amount !== "number"){
+    return "";
+  }
+  if(decimalPlaces < 0 || !Number.isInteger(decimalPlaces)){
+    return "";
+  }
+
+  return amount.toFixed(decimalPlaces);
 }
 
 export function calculateSurge(baseFare, surgeMultiplier) {
   // Your code here
+  if(baseFare <= 0 || surgeMultiplier <=0 || typeof baseFare !== "number" || typeof surgeMultiplier !== "number"){
+    return 0;
+  }
+  return Math.ceil((baseFare*surgeMultiplier));
 }
 
 export function findCheapestAndCostliest(...fares) {
   // Your code here
+  const valid = fares.filter(f => typeof f === "number");
+
+  if(valid.length === 0){
+    return null;
+  }
+
+  return { cheapest: Math.min(...valid), costliest: Math.max(...valid) };
 }
 
 export function getDistanceDifference(from, to) {
   // Your code here
+  let f = parseInt(from);
+  let t = parseInt(to);
+  if(Number.isNaN(f) || Number.isNaN(t)){
+    return -1;
+  }
+  return Math.abs(f - t);
 }
